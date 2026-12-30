@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>SMS</title>
+<title>SMS / Call</title>
 <style>:root{color-scheme:light dark}body{font:18px/1.5 system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;box-sizing:border-box}a{display:grid;place-items:center;min-height:60px;padding:0 34px;border-radius:30px;background:#5e2137;color:#fff;text-decoration:none;font-weight:700;font-size:21px}p{margin:0;max-width:34ch;white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
 <body><main id="m"><p>אין כאן הודעה.</p></main>
 <script>
-// Opens the phone's own SMS app. Number and text come after the # in the link: the browser never sends that part to a server, and this page stores nothing.
-(()=>{const q=new URLSearchParams(location.hash.slice(1)),to=q.get('to')||'',body=q.get('body')||'';history.replaceState(null,'',location.pathname);
+// Opens the phone's own SMS or phone app. Number and text come after the # in the link: the browser never sends that part to a server, and this page stores nothing.
+(()=>{const q=new URLSearchParams(location.hash.slice(1)),call=q.has('call'),to=q.get(call?'call':'to')||'',body=call?to:q.get('body')||'';history.replaceState(null,'',location.pathname);
 if(!/^\+\d{8,15}$/.test(to)||body.length>1500)return;
-const u='sms:'+to+'?&body='+encodeURIComponent(body),m=document.getElementById('m'),a=document.createElement('a'),p=document.createElement('p');a.href=u;a.textContent='לפתוח את ה-SMS';p.textContent=body;p.dir='auto';p.style.marginTop='18px';m.replaceChildren(a,p);location.href=u})();
+const u=call?'tel:'+to:'sms:'+to+'?&body='+encodeURIComponent(body),m=document.getElementById('m'),a=document.createElement('a'),p=document.createElement('p');a.href=u;a.textContent=call?'להתקשר':'לפתוח את ה-SMS';p.textContent=body;p.dir=call?'ltr':'auto';p.style.marginTop='18px';m.replaceChildren(a,p);location.href=u})();
 </script></body></html>
